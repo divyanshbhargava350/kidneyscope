@@ -1,0 +1,558 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KidneyScope • Chronic Kidney Disease Prediction and Analysis with Machine Learning</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f2f5fa;--card:#fff;--ink:#172542;--muted:#576982;--border:#dfe6f0;--tint:#edf3ff;--blue:#245ada;--warm:#c25023;--soft:#fff0e4;--shadow:0 4px 15px #1d396407;--side:218px;margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 'Segoe UI',Arial,sans-serif}
+body.dark{color-scheme:dark;--bg:#0c1424;--card:#152137;--ink:#eef4ff;--muted:#aebdd5;--border:#2a3a55;--tint:#20365a;--blue:#8cb9ff;--warm:#ffae78;--soft:#482f2c;--shadow:none}
+[hidden]{display:none!important}header{position:fixed;inset:0 auto 0 0;width:var(--side);background:#101d39;color:white;padding:28px 16px 22px;display:flex;flex-direction:column;z-index:5;overflow:auto}
+.brand,.inline,.row,nav,.top{display:flex;align-items:center;gap:10px}.brand{font-size:21px;font-weight:700;letter-spacing:-.8px;margin:0 4px 38px;gap:7px}.brand svg{width:34px;height:34px}.brand span{color:#98c6ff}.cap,.tag{font-weight:700;font-size:11px;letter-spacing:1.55px}.cap{color:#9baecc;padding:0 12px 12px}
+nav,.row{flex-wrap:wrap}.row,.top{justify-content:space-between}nav{gap:5px}
+button,select,input{font:inherit;cursor:pointer;padding:10px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);min-width:0}button{font-size:14px;font-weight:600;transition:background .16s,transform .16s}button:hover{background:var(--tint);color:var(--blue)}button:active{transform:translateY(1px)}button:disabled,input:disabled{opacity:.55;cursor:default}
+svg.ic{width:19px;height:19px;vertical-align:middle;flex:none}nav button{background:none;border-color:transparent;color:var(--muted)}nav button.on,.pill{background:var(--tint);color:var(--blue)}
+#nav{flex-direction:column;align-items:stretch;gap:6px}#nav button,header .tool{display:flex;align-items:center;text-align:left;gap:12px;color:#c7d5ee;background:transparent;font-weight:500;border:0;padding:13px}#nav button:hover,header .tool:hover{background:#21365d}#nav button.on,#nav button.on:hover{background:#3064e8;color:white;font-weight:600}#nav button:last-child{order:3}#nav button:nth-child(4){order:4}#nav button:nth-child(5){order:5}
+.bottom{margin-top:auto;padding-top:25px}.bottom .tool{width:100%}.identity{margin-top:14px;padding:18px 5px 2px;border-top:1px solid #32425c;font-size:14px}.identity small{color:#acbfdc;font-size:12px}.avatar{background:#284167;color:#dce9ff;border-radius:12px;font-weight:700;padding:9px}
+main{margin-left:var(--side)}.top{height:71px;padding:0 3%;border-bottom:1px solid var(--border);background:var(--card)}#page{font-size:20px;letter-spacing:-.5px}.top small{font-weight:600}.top button{padding:7px 10px}.signal{color:#23b187;margin-right:6px}.wrap{max-width:1450px;margin:auto;padding:24px 3%}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:linear-gradient(110deg,#193da4,#295ee2 62%,#3f75f9);padding:27px 32px;color:white}.hero:before{content:"";position:absolute;inset:0 0 0 58%;background-image:radial-gradient(#d5e7ff55 1px,transparent 1px);background-size:18px 18px;z-index:-1;mask-image:linear-gradient(90deg,transparent,black)}
+.hero>svg{position:absolute;height:112%;width:40%;right:1%;top:-6%;z-index:-1}.tag{color:#c4ddff}.hero h1{font-size:clamp(25px,2.45vw,39px);line-height:1.13;letter-spacing:-1px;margin:11px 0 9px}.hero p{color:#d9e8ff;font-size:14px;margin-bottom:20px}.hero button{background:white;color:#12398d;border:1px solid transparent;padding:11px 16px}.hero .secondary{background:#17388355;color:white;border-color:#cbdcff66;margin-left:5px}.hero button:hover{background:#e4eeff;color:#103c9a}.hero button svg{margin-right:6px}
+h1,h2,h3,p{margin:0}h1{font-size:34px}h2{font-size:26px;letter-spacing:-.7px;margin-bottom:5px}h3{font-size:17px;letter-spacing:-.3px;margin-bottom:12px}.row h3{margin:0}p,label,small,footer{color:var(--muted)}small,footer{font-size:13px}p{line-height:1.6}
+.grid,.four,#fields{display:grid;gap:18px;margin:18px 0}.grid{grid-template-columns:1fr 1.25fr}.four{grid-template-columns:repeat(4,1fr)}article,dialog{border-radius:17px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:22px;min-width:0;overflow:auto;color:var(--ink);overflow-wrap:anywhere}.four article{padding:18px;display:flex;align-items:center;gap:13px}.four b{display:block;font-size:clamp(21px,1.95vw,32px);line-height:1.2;letter-spacing:-1px;margin-top:2px;font-variant-numeric:tabular-nums}.tile{display:grid;place-items:center;width:44px;height:44px;background:var(--tint);border-radius:13px;color:var(--blue);flex:none}.tile .ic{width:23px;height:23px}.four article:nth-child(2) .tile{background:#efeaff;color:#7744d4}.four article:nth-child(3) .tile{background:#e1f8f3;color:#008673}.four article:nth-child(4) .tile{background:#fff0dc;color:#df722a}
+.ring{width:142px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:auto}.ring b{display:grid;place-content:center;background:var(--card);width:106px;height:106px;border-radius:50%;text-align:center;font-size:26px;line-height:1.2}#distribution{padding:18px 0 5px}.teal,#metrics b{color:var(--blue)}.pink,#error,#notice{color:var(--warm)}
+.track{height:9px;border-radius:8px;background:var(--bg);overflow:hidden;margin:5px 0 13px}.track div{height:100%;border-radius:8px}#acc{margin-top:15px}#acc,#rank{font-size:14px}.primary{background:#295ddc;color:white;border-color:#295ddc}.primary:hover{background:#1844b9;color:white}.link{background:var(--tint);color:var(--blue);border:0;padding:8px 11px;font-size:13px}.pill{padding:5px 11px;font-size:12px;border-radius:20px;font-weight:600}
+#fields{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}input,select{width:100%;margin-top:6px}input{cursor:text}input[type=file]::file-selector-button{background:#285ad4;color:white;border:0;border-radius:8px;margin-right:14px;padding:10px 16px;cursor:pointer}input[type=file]{cursor:pointer;padding:15px;background:var(--bg);border:1px dashed var(--blue)}input[type=checkbox]{width:auto}#fields label{display:flex;flex-direction:column;justify-content:end}label{font-size:14px;display:block}label small{font-size:12px;margin-top:5px}#cols{display:flex;flex-wrap:wrap;gap:10px 20px;margin:15px 0}#cols label{background:var(--bg);padding:6px 9px;border-radius:6px}#preview{max-height:245px;overflow:auto}#sources,#groups{margin:10px 0}#importBox,.hint{padding:15px;background:var(--tint);border-radius:12px;margin:15px 0}#error,#progress{padding:9px 0;font-weight:600}#notice:empty{display:none}hr{border:0;border-top:1px solid var(--border);margin:19px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:13px 0}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--border)}th{color:var(--muted);background:var(--bg)}tr:hover td{background:var(--tint)}#matrix td:not(:first-child){color:#172542;font-size:20px;font-weight:bold}footer{padding:18px 0;border-top:1px solid var(--border);margin-top:20px}dialog{width:min(520px,94vw);padding:28px}dialog::backdrop{background:#09153199}dialog p{margin:14px 0}.plot{display:flex;height:210px;align-items:end;gap:8px;margin:18px 0 8px;border-bottom:1px solid var(--border);background:repeating-linear-gradient(to top,transparent 0 51px,var(--border) 51px 52px)}.bucket{flex:1;display:flex;gap:2px;height:100%;justify-content:center;align-items:end}.bucket div{width:36%;max-width:52px;position:relative;border-radius:5px 5px 0 0}.bucket small{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:bold}.axis{display:flex;gap:8px;margin-bottom:13px}.axis small{flex:1;text-align:center;overflow-wrap:anywhere}.selectSmall{width:auto;max-width:100%;margin:0}.previewGrid{grid-template-columns:1.55fr 1fr}.compareHead select{max-width:35%}.quick{margin-top:18px}#finder{max-width:390px}.summaryNote{margin-top:8px}#coverage{height:6px;border-radius:4px;background:var(--border);margin:8px 0}#coverage div{height:100%;background:#3974f2;border-radius:4px}#plotBox{min-width:390px}
+@media(max-width:1160px){body{--side:194px}.four article{padding:14px;gap:9px}.tile{width:35px;height:35px}.brand{font-size:18px}.four,.grid{gap:12px}.hero>svg{width:35%}.hero h1{font-size:26px}.ring{width:120px}.ring b{width:90px;height:90px}.previewGrid{grid-template-columns:1fr}}
+@media(max-width:980px){header{position:static;width:auto;padding:12px 16px;overflow:visible}.brand{margin:0 0 10px}.cap,.identity{display:none}.bottom{position:absolute;right:12px;top:9px;padding:0}.bottom .tool{padding:7px}#nav{flex-direction:row;flex-wrap:wrap}#nav button{gap:6px;font-size:13px;padding:9px}main{margin:0}.top{height:56px}.wrap{padding-top:16px}.four article{flex-wrap:wrap}}
+@media(max-width:740px){.four{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero>svg{display:none}.hero{padding:21px 16px}.hero h1{font-size:24px}.hero button{font-size:13px;padding:10px}.hero button svg{display:none}article{padding:16px}.four article{padding:12px}.four b{font-size:21px}.tile{width:30px;height:30px}.tile .ic{width:18px}.top small{font-size:11px}#page{font-size:16px}#nav .ic{display:none}#nav button{padding:7px}.top button{font-size:12px}.tag{font-size:10px}#fields{grid-template-columns:1fr 1fr;gap:12px}#groups button{font-size:12px;padding:7px}.row{gap:10px}.four small{font-size:12px}#fields label{min-width:0}#fields input{padding:9px}.hero p{font-size:13px}}
+/* Overview light theme only. Existing dark mode and other views are unchanged. */
+body:not(.dark):has(.wrap > section:first-of-type:not([hidden])){background:#fff}
+body:not(.dark) .hero{background:#fff;color:var(--ink);border:1px solid var(--border);box-shadow:var(--shadow)}
+body:not(.dark) .hero:before{background-image:radial-gradient(#c8d7ef 1px,transparent 1px)}
+body:not(.dark) .hero .tag{color:#245ada}
+body:not(.dark) .hero p{color:var(--muted)}
+body:not(.dark) .hero button{background:#295ddc;color:#fff;border-color:#295ddc}
+body:not(.dark) .hero button:hover{background:#1844b9;color:#fff}
+body:not(.dark) .hero .secondary{background:#fff;color:#245ada;border-color:#c4d3ec}
+body:not(.dark) .hero .secondary:hover{background:#edf3ff;color:#1844b9}
+body:not(.dark) .hero #organ stop:first-child{stop-color:#4671b9}
+body:not(.dark) .hero #organ stop:nth-child(2){stop-color:#7298d9}
+body:not(.dark) .hero #organ stop:last-child{stop-color:#9bb8e8}
+body:not(.dark) .hero path[fill="#0b2b9255"]{fill:#dce8fa}
+body:not(.dark) .hero path[stroke="#bddfff"],body:not(.dark) .hero path[stroke="#cedfff"]{stroke:#7298d9}
+body:not(.dark) .hero circle{stroke:#dce7f8;fill:#edf3ff55}
+
+.detailCard{margin:18px 0}.kidneyMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.kidneyMetrics>div{background:var(--tint);padding:14px;border-radius:12px;min-width:0}.kidneyMetrics strong strong{display:block;font-size:21px;color:var(--ink);margin:4px 0}.kidneyMetrics small small{display:block}.severityStrip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:15px 0}.severityStrip>div{border-top:5px solid var(--band);padding:10px 5px;text-align:center;border-radius:7px;background:var(--bg);outline:1px solid var(--border)}.severityStrip small{display:block;font-size:11px}.severityStrip .selectedBand{outline:2px solid var(--band);background:var(--tint)}.factor{margin:12px 0}.factorTrack{height:12px;background:var(--bg);position:relative;border-radius:6px;overflow:hidden;margin-top:6px}.factorTrack>div{height:100%;position:absolute;border-radius:3px}.factorTrack .factorAxis{width:1px;left:50%;background:var(--muted);z-index:2}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.answerOutput{background:var(--bg);border-radius:12px;padding:16px;margin-top:12px;overflow:auto;min-height:52px}.answerText{white-space:pre-wrap;line-height:1.7;margin:12px 0}.references>div{border-top:1px solid var(--border);padding:10px 0}.tableScroll{overflow:auto}a{color:var(--blue)}@media(max-width:740px){.kidneyMetricss{grid-template-columns:1fr}.severityStrip{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#376aff"/><path d="M5 18h7l4-10 5 20 4-10h6" stroke="white" fill="none" stroke-width="2.7" stroke-linejoin="round"/></svg><div>Kidney<span>Scope</span></div></div><div class="cap">WORKSPACE</div><nav id="nav"></nav><div class="bottom"><button class="tool" id="theme" onclick="theme(true)"></button><div class="identity inline"><div class="avatar">CA</div><div>CodeAvengers<br><small>MITS Gwalior</small></div></div></div></header>
+<main><div class="top"><b id="page">Overview</b><div class="inline"><small><span class="signal">●</span><span id="mode"></span></small><button id="guide" onclick="$('helpDlg').showModal()">Guide</button></div></div>
+<div class="wrap"><p id="notice" class="hint" role="alert"></p><section>
+<div class="hero"><div class="tag">BIOMEDICAL ENGINEERING &nbsp; / &nbsp; MACHINE LEARNING</div>
+<h1>Chronic Kidney Disease<br>Prediction and Analysis</h1><p id="subtitle"></p>
+<button id="new" onclick="go(1)">New prediction</button><button class="secondary" id="dataBtn" onclick="go(2)">Train on CSV</button><svg viewBox="0 0 422 290" aria-hidden="true"><defs><linearGradient id="organ" x2=".8" y2="1"><stop stop-color="#ecf5ff"/><stop offset=".38" stop-color="#a9c6ff"/><stop offset="1" stop-color="#7a9df5"/></linearGradient><g id="unit"><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" fill="#0b2b9255"/><g fill="none" stroke="url(#organ)" stroke-width="1.8"><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(0.0 0.0) scale(1.0)" opacity="0.79"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(3.6270000000000033 4.875000000000004) scale(0.961)" opacity="0.7685500000000001"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(7.253999999999996 9.749999999999995) scale(0.922)" opacity="0.7471000000000001"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(10.881 14.625) scale(0.883)" opacity="0.72565"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(14.508000000000003 19.500000000000004) scale(0.844)" opacity="0.7041999999999999"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(18.135000000000005 24.375000000000007) scale(0.8049999999999999)" opacity="0.68275"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(21.762 29.25) scale(0.766)" opacity="0.6613"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(25.389000000000003 34.125) scale(0.727)" opacity="0.63985"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(29.016000000000005 39.00000000000001) scale(0.688)" opacity="0.6184000000000001"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(32.643 43.875) scale(0.649)" opacity="0.5969500000000001"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(36.27 48.75) scale(0.61)" opacity="0.5755"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(39.897000000000006 53.62500000000001) scale(0.571)" opacity="0.5540499999999999"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(43.524 58.5) scale(0.532)" opacity="0.5326"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(47.151 63.375) scale(0.493)" opacity="0.51115"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(50.778000000000006 68.25) scale(0.45399999999999996)" opacity="0.4897"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(54.404999999999994 73.125) scale(0.41500000000000004)" opacity="0.46825000000000006"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(58.032 78.0) scale(0.376)" opacity="0.4468"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(61.659000000000006 82.875) scale(0.33699999999999997)" opacity="0.42535"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(65.286 87.75) scale(0.29800000000000004)" opacity="0.40390000000000004"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(68.913 92.625) scale(0.259)" opacity="0.38245"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(72.54 97.5) scale(0.21999999999999997)" opacity="0.361"/><path d="M135 34 C94 2 35 42 25 107 C14 185 48 247 102 231 C148 217 124 178 114 158 C97 126 115 122 140 111 C174 95 164 55 135 34Z" transform="translate(76.167 102.375) scale(0.18100000000000005)" opacity="0.33955"/></g><g stroke-linecap="round" fill="none"><path d="M80 91 Q106 152 166 132 Q182 130 188 95 V-40 M81 181 Q115 125 156 150 Q171 158 170 208 V292" stroke="#bddfff" stroke-width="5"/><path d="M80 143 Q120 104 167 119 Q179 122 176 63 V-25" stroke="#ffad82" stroke-width="5"/><path d="M98 116L70 110M99 126L78 160M121 128L110 87M93 165L70 177" stroke="#cedfff" stroke-width="2.5"/></g></g></defs><circle cx="211" cy="140" r="182" stroke="#ffffff30" fill="#a6caff10"/><circle cx="211" cy="140" r="149" stroke="#ffffff40" fill="#a6caff17"/><use href="#unit" transform="translate(14 21)"/><use href="#unit" transform="translate(408 28) scale(-1 1)"/></svg></div><div class="four" id="summary"></div><div class="grid"><article><div class="row"><h3>Class distribution</h3><button class="link" onclick="go(6)">Explore →</button></div><div id="distribution" class="row"></div></article>
+<article><div class="row"><h3>Top models</h3><select id="metric" aria-label="Ranking metric" class="selectSmall" onchange="leaders()"><option value="0">Validation F1</option><option value="1">Test accuracy</option><option value="2">Precision</option><option value="3">Recall</option><option value="4">Test F1</option></select></div><div id="acc"></div><button class="link" onclick="go(3)">Compare all 10 →</button></article></div>
+<article class="row"><div><h3>Try a test sample</h3><p>Run a prediction, then compare it with the recorded class.</p></div><nav><button onclick="demo(0)">Sample 001</button><button onclick="demo(1)">Sample 002</button><button onclick="demo(uncertain)">Closest to 50%</button></nav></article>
+</section>
+<section hidden><h2>New prediction</h2><p>Use de-identified educational examples only. Saved records are local and unencrypted.</p><br>
+<article><div class="row"><h3>Input method</h3><nav id="sources"><button onclick="source(0)">Test sample</button><button onclick="source(1)">Predict from CSV</button><button onclick="source(2)">Manual entry</button></nav></div>
+<label>Demo alias (optional)<input id="alias" maxlength="40" placeholder="Case A"></label>
+<div id="importBox" hidden><div class="row"><b>Import feature rows for the active model</b><button onclick="sampleCSV()">Download template CSV</button></div><input type="file" id="file" accept=".csv,text/csv,application/vnd.ms-excel,text/plain" onchange="parseFile()"><small role="status" id="info">Include all active input headers. Extra columns are ignored.</small></div>
+<select id="samples" aria-label="Choose row" onchange="choose()"></select><hr>
+<div class="row"><h3>Input values</h3><nav id="groups"></nav></div>
+<small>Blank fields use the training median or most frequent category. Limits reflect the dataset, not medical reference ranges.</small>
+<div id="fields"></div><p id="changed"></p><div id="coverage"><div></div></div><div id="error" role="alert"></div>
+<hr><h3>Optional kidney filtration markers</h3><p>Enter separately reported educational lab values; no values are inferred from the dataset or model score.</p><div class="grid"><label>eGFR (mL/min/1.73 m²)<input id="egfr" type="number" min="0" max="500" step="any" placeholder="Not supplied"></label><label>Urine albumin-to-creatinine ratio (mg/g)<input id="acr" type="number" min="0" max="100000" step="any" placeholder="Not supplied"></label></div><label><input id="chronic" type="checkbox"> Fictional case has documented persistent abnormalities for at least three months</label><p class="hint">The model classification is independent of these optional values. No diagnosis, prescribed action, or percent kidney damage is provided.</p><div class="row"><button onclick="choose()">Reset values</button><button id="run" class="primary" onclick="run()">Run prediction →</button></div></article></section>
+<section hidden><h2>Train on a new dataset</h2><p id="trainNote"></p><br>
+<article><h3>1 &nbsp; Upload a labelled CSV</h3><p>For prediction only, use <button class="link" onclick="source(1);go(1)">Predict from CSV</button>. For training, use a de-identified binary classification dataset with numeric or two-category inputs. Include a header and 20–5,000 rows.</p><br>
+<input type="file" accept=".csv,text/csv,application/vnd.ms-excel,text/plain" id="dataset" onchange="previewCSV()"><p role="status" id="stats" class="hint">The original dataset stays available through Restore original.</p>
+<div id="setup" hidden><div id="preview"></div><br><h3>2 &nbsp; Choose the labels and features</h3>
+<div class="grid"><label>Target column<select id="target" onchange="targetChanged()"></select></label><label>Positive class<select id="positive"></select></label></div>
+<p>Uncheck IDs, names, other outcomes and any columns that reveal the target.</p><div id="cols"></div>
+<button id="fit" class="primary" onclick="fit()">Train 10 models and compare →</button></div>
+<p id="progress" role="status"></p><hr><button id="restore" onclick="resetBase()">Restore original</button></article></section>
+<section hidden><h2>Model analysis</h2><p id="method"></p><br><article class="detailCard"><div class="row"><h3>CKD dataset insights</h3></div><p>Class-wise mean measurements from the packaged classroom dataset. Missing measurements are excluded.</p><div id="cohortStats"></div><label>Ask a question about these summaries<input id="analysisQuestion" maxlength="400" value="Which class has higher average creatinine and blood urea?"/></label><div class="actions"><button class="primary" id="analysisRun" onclick="runIntegratedAnalysis()">Get simple answer</button></div><div class="answerOutput" role="status" id="analysisAnswer">Ask about creatinine, urea, haemoglobin, blood glucose, blood pressure or the number of records.</div></article><article id="metrics"><div class="row"><h3>Classifier comparison</h3><button class="link" onclick="exportCSV('metrics')">Export metrics CSV</button></div><table id="comparison"></table><p class="hint">Selection uses mean F1 across five stratified training folds, then recall and accuracy for ties. Test results use a separate 20% split. High scores on a small dataset do not establish clinical performance.</p></article>
+<div class="grid"><article><h3>Test confusion matrix</h3><table id="matrix"></table><p id="counts"></p></article><article><h3>Missing values before imputation</h3><div id="rank"></div></article></div></section>
+<section hidden><div class="row"><h2>History</h2><button onclick="wipe()">Clear history</button></div><p>Latest 200 predictions in this mode. Reports include the model and dataset identifier.</p><br><article><div class="row"><input id="finder" type="search" placeholder="Search by alias, ID, model or class" oninput="historyView()"><button class="link" onclick="exportCSV('history')">Export filtered CSV</button></div><div id="log" style="overflow:auto"></div></article></section>
+<section hidden><div class="row"><h2>Prediction result</h2><button onclick="go(1)">← Inputs</button></div><div id="output"></div></section>
+<section hidden><h2>Explore test samples</h2><p>Compare measurements in the held-out records. These charts describe the test set only.</p>
+<div class="grid previewGrid"><article><div class="row"><h3>Distribution by class</h3><select id="feature" class="selectSmall" aria-label="Feature" onchange="histogram()"></select></div><p id="legend"></p><div id="plotBox"></div><small id="obs"></small></article><article><h3>Class summaries</h3><div id="range"></div><small>Use these values for dataset exploration only.</small></article></div>
+<article><div class="row"><h3>Compare two samples</h3><div class="inline"><select class="selectSmall" id="leftCase" aria-label="First sample" onchange="compare()"></select><select class="selectSmall" id="rightCase" aria-label="Second sample" onchange="compare()"></select></div></div><label><input type="checkbox" id="diff" onchange="compare()"> Only show differences in measurements</label><table id="pairs"></table></article></section>
+<dialog id="helpDlg"><div class="row"><h2>Quick guide</h2><button onclick="$('helpDlg').close()">Close</button></div><p><b>Predict</b> lets you load a sample or CSV row, or enter values manually. Missing inputs use training statistics.</p><p><b>Train on CSV</b> works in both modes. The offline version tests 10 tree configurations. The Python version compares 10 algorithms. Select the target and positive class before retraining. Restart to return to the original model.</p><p><b>Explore</b> compares two records and shows how each feature varies by class.</p><p><b>Analysis</b> compares validation and test scores. Model scores are for academic use only.</p><p>Use fictional aliases. History and exported files are unencrypted.</p></dialog><footer class="row"><span>CodeAvengers · MITS Gwalior · Python for Biomedical Engineering</span><b>Academic demo only. Do not use for diagnosis.</b></footer></div></main>
+<script>
+/* @license
+Papa Parse
+v5.5.3
+https://github.com/mholt/PapaParse
+License: MIT
+*/
+((e,t)=>{"function"==typeof define&&define.amd?define([],t):"object"==typeof module&&"undefined"!=typeof exports?module.exports=t():e.Papa=t()})(this,function r(){var n="undefined"!=typeof self?self:"undefined"!=typeof window?window:void 0!==n?n:{};var d,s=!n.document&&!!n.postMessage,a=n.IS_PAPA_WORKER||!1,o={},h=0,v={};function u(e){this._handle=null,this._finished=!1,this._completed=!1,this._halted=!1,this._input=null,this._baseIndex=0,this._partialLine="",this._rowCount=0,this._start=0,this._nextChunk=null,this.isFirstChunk=!0,this._completeResults={data:[],errors:[],meta:{}},function(e){var t=b(e);t.chunkSize=parseInt(t.chunkSize),e.step||e.chunk||(t.chunkSize=null);this._handle=new i(t),(this._handle.streamer=this)._config=t}.call(this,e),this.parseChunk=function(t,e){var i=parseInt(this._config.skipFirstNLines)||0;if(this.isFirstChunk&&0<i){let e=this._config.newline;e||(r=this._config.quoteChar||'"',e=this._handle.guessLineEndings(t,r)),t=[...t.split(e).slice(i)].join(e)}this.isFirstChunk&&U(this._config.beforeFirstChunk)&&void 0!==(r=this._config.beforeFirstChunk(t))&&(t=r),this.isFirstChunk=!1,this._halted=!1;var i=this._partialLine+t,r=(this._partialLine="",this._handle.parse(i,this._baseIndex,!this._finished));if(!this._handle.paused()&&!this._handle.aborted()){t=r.meta.cursor,i=(this._finished||(this._partialLine=i.substring(t-this._baseIndex),this._baseIndex=t),r&&r.data&&(this._rowCount+=r.data.length),this._finished||this._config.preview&&this._rowCount>=this._config.preview);if(a)n.postMessage({results:r,workerId:v.WORKER_ID,finished:i});else if(U(this._config.chunk)&&!e){if(this._config.chunk(r,this._handle),this._handle.paused()||this._handle.aborted())return void(this._halted=!0);this._completeResults=r=void 0}return this._config.step||this._config.chunk||(this._completeResults.data=this._completeResults.data.concat(r.data),this._completeResults.errors=this._completeResults.errors.concat(r.errors),this._completeResults.meta=r.meta),this._completed||!i||!U(this._config.complete)||r&&r.meta.aborted||(this._config.complete(this._completeResults,this._input),this._completed=!0),i||r&&r.meta.paused||this._nextChunk(),r}this._halted=!0},this._sendError=function(e){U(this._config.error)?this._config.error(e):a&&this._config.error&&n.postMessage({workerId:v.WORKER_ID,error:e,finished:!1})}}function f(e){var r;(e=e||{}).chunkSize||(e.chunkSize=v.RemoteChunkSize),u.call(this,e),this._nextChunk=s?function(){this._readChunk(),this._chunkLoaded()}:function(){this._readChunk()},this.stream=function(e){this._input=e,this._nextChunk()},this._readChunk=function(){if(this._finished)this._chunkLoaded();else{if(r=new XMLHttpRequest,this._config.withCredentials&&(r.withCredentials=this._config.withCredentials),s||(r.onload=y(this._chunkLoaded,this),r.onerror=y(this._chunkError,this)),r.open(this._config.downloadRequestBody?"POST":"GET",this._input,!s),this._config.downloadRequestHeaders){var e,t=this._config.downloadRequestHeaders;for(e in t)r.setRequestHeader(e,t[e])}var i;this._config.chunkSize&&(i=this._start+this._config.chunkSize-1,r.setRequestHeader("Range","bytes="+this._start+"-"+i));try{r.send(this._config.downloadRequestBody)}catch(e){this._chunkError(e.message)}s&&0===r.status&&this._chunkError()}},this._chunkLoaded=function(){4===r.readyState&&(r.status<200||400<=r.status?this._chunkError():(this._start+=this._config.chunkSize||r.responseText.length,this._finished=!this._config.chunkSize||this._start>=(e=>null!==(e=e.getResponseHeader("Content-Range"))?parseInt(e.substring(e.lastIndexOf("/")+1)):-1)(r),this.parseChunk(r.responseText)))},this._chunkError=function(e){e=r.statusText||e;this._sendError(new Error(e))}}function l(e){(e=e||{}).chunkSize||(e.chunkSize=v.LocalChunkSize),u.call(this,e);var i,r,n="undefined"!=typeof FileReader;this.stream=function(e){this._input=e,r=e.slice||e.webkitSlice||e.mozSlice,n?((i=new FileReader).onload=y(this._chunkLoaded,this),i.onerror=y(this._chunkError,this)):i=new FileReaderSync,this._nextChunk()},this._nextChunk=function(){this._finished||this._config.preview&&!(this._rowCount<this._config.preview)||this._readChunk()},this._readChunk=function(){var e=this._input,t=(this._config.chunkSize&&(t=Math.min(this._start+this._config.chunkSize,this._input.size),e=r.call(e,this._start,t)),i.readAsText(e,this._config.encoding));n||this._chunkLoaded({target:{result:t}})},this._chunkLoaded=function(e){this._start+=this._config.chunkSize,this._finished=!this._config.chunkSize||this._start>=this._input.size,this.parseChunk(e.target.result)},this._chunkError=function(){this._sendError(i.error)}}function c(e){var i;u.call(this,e=e||{}),this.stream=function(e){return i=e,this._nextChunk()},this._nextChunk=function(){var e,t;if(!this._finished)return e=this._config.chunkSize,i=e?(t=i.substring(0,e),i.substring(e)):(t=i,""),this._finished=!i,this.parseChunk(t)}}function p(e){u.call(this,e=e||{});var t=[],i=!0,r=!1;this.pause=function(){u.prototype.pause.apply(this,arguments),this._input.pause()},this.resume=function(){u.prototype.resume.apply(this,arguments),this._input.resume()},this.stream=function(e){this._input=e,this._input.on("data",this._streamData),this._input.on("end",this._streamEnd),this._input.on("error",this._streamError)},this._checkIsFinished=function(){r&&1===t.length&&(this._finished=!0)},this._nextChunk=function(){this._checkIsFinished(),t.length?this.parseChunk(t.shift()):i=!0},this._streamData=y(function(e){try{t.push("string"==typeof e?e:e.toString(this._config.encoding)),i&&(i=!1,this._checkIsFinished(),this.parseChunk(t.shift()))}catch(e){this._streamError(e)}},this),this._streamError=y(function(e){this._streamCleanUp(),this._sendError(e)},this),this._streamEnd=y(function(){this._streamCleanUp(),r=!0,this._streamData("")},this),this._streamCleanUp=y(function(){this._input.removeListener("data",this._streamData),this._input.removeListener("end",this._streamEnd),this._input.removeListener("error",this._streamError)},this)}function i(m){var n,s,a,t,o=Math.pow(2,53),h=-o,u=/^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/,d=/^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/,i=this,r=0,f=0,l=!1,e=!1,c=[],p={data:[],errors:[],meta:{}};function y(e){return"greedy"===m.skipEmptyLines?""===e.join("").trim():1===e.length&&0===e[0].length}function g(){if(p&&a&&(k("Delimiter","UndetectableDelimiter","Unable to auto-detect delimiting character; defaulted to '"+v.DefaultDelimiter+"'"),a=!1),m.skipEmptyLines&&(p.data=p.data.filter(function(e){return!y(e)})),_()){if(p)if(Array.isArray(p.data[0])){for(var e=0;_()&&e<p.data.length;e++)p.data[e].forEach(t);p.data.splice(0,1)}else p.data.forEach(t);function t(e,t){U(m.transformHeader)&&(e=m.transformHeader(e,t)),c.push(e)}}function i(e,t){for(var i=m.header?{}:[],r=0;r<e.length;r++){var n=r,s=e[r],s=((e,t)=>(e=>(m.dynamicTypingFunction&&void 0===m.dynamicTyping[e]&&(m.dynamicTyping[e]=m.dynamicTypingFunction(e)),!0===(m.dynamicTyping[e]||m.dynamicTyping)))(e)?"true"===t||"TRUE"===t||"false"!==t&&"FALSE"!==t&&((e=>{if(u.test(e)){e=parseFloat(e);if(h<e&&e<o)return 1}})(t)?parseFloat(t):d.test(t)?new Date(t):""===t?null:t):t)(n=m.header?r>=c.length?"__parsed_extra":c[r]:n,s=m.transform?m.transform(s,n):s);"__parsed_extra"===n?(i[n]=i[n]||[],i[n].push(s)):i[n]=s}return m.header&&(r>c.length?k("FieldMismatch","TooManyFields","Too many fields: expected "+c.length+" fields but parsed "+r,f+t):r<c.length&&k("FieldMismatch","TooFewFields","Too few fields: expected "+c.length+" fields but parsed "+r,f+t)),i}var r;p&&(m.header||m.dynamicTyping||m.transform)&&(r=1,!p.data.length||Array.isArray(p.data[0])?(p.data=p.data.map(i),r=p.data.length):p.data=i(p.data,0),m.header&&p.meta&&(p.meta.fields=c),f+=r)}function _(){return m.header&&0===c.length}function k(e,t,i,r){e={type:e,code:t,message:i};void 0!==r&&(e.row=r),p.errors.push(e)}U(m.step)&&(t=m.step,m.step=function(e){p=e,_()?g():(g(),0!==p.data.length&&(r+=e.data.length,m.preview&&r>m.preview?s.abort():(p.data=p.data[0],t(p,i))))}),this.parse=function(e,t,i){var r=m.quoteChar||'"',r=(m.newline||(m.newline=this.guessLineEndings(e,r)),a=!1,m.delimiter?U(m.delimiter)&&(m.delimiter=m.delimiter(e),p.meta.delimiter=m.delimiter):((r=((e,t,i,r,n)=>{var s,a,o,h;n=n||[",","\t","|",";",v.RECORD_SEP,v.UNIT_SEP];for(var u=0;u<n.length;u++){for(var d,f=n[u],l=0,c=0,p=0,g=(o=void 0,new E({comments:r,delimiter:f,newline:t,preview:10}).parse(e)),_=0;_<g.data.length;_++)i&&y(g.data[_])?p++:(d=g.data[_].length,c+=d,void 0===o?o=d:0<d&&(l+=Math.abs(d-o),o=d));0<g.data.length&&(c/=g.data.length-p),(void 0===a||l<=a)&&(void 0===h||h<c)&&1.99<c&&(a=l,s=f,h=c)}return{successful:!!(m.delimiter=s),bestDelimiter:s}})(e,m.newline,m.skipEmptyLines,m.comments,m.delimitersToGuess)).successful?m.delimiter=r.bestDelimiter:(a=!0,m.delimiter=v.DefaultDelimiter),p.meta.delimiter=m.delimiter),b(m));return m.preview&&m.header&&r.preview++,n=e,s=new E(r),p=s.parse(n,t,i),g(),l?{meta:{paused:!0}}:p||{meta:{paused:!1}}},this.paused=function(){return l},this.pause=function(){l=!0,s.abort(),n=U(m.chunk)?"":n.substring(s.getCharIndex())},this.resume=function(){i.streamer._halted?(l=!1,i.streamer.parseChunk(n,!0)):setTimeout(i.resume,3)},this.aborted=function(){return e},this.abort=function(){e=!0,s.abort(),p.meta.aborted=!0,U(m.complete)&&m.complete(p),n=""},this.guessLineEndings=function(e,t){e=e.substring(0,1048576);var t=new RegExp(P(t)+"([^]*?)"+P(t),"gm"),i=(e=e.replace(t,"")).split("\r"),t=e.split("\n"),e=1<t.length&&t[0].length<i[0].length;if(1===i.length||e)return"\n";for(var r=0,n=0;n<i.length;n++)"\n"===i[n][0]&&r++;return r>=i.length/2?"\r\n":"\r"}}function P(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function E(C){var S=(C=C||{}).delimiter,O=C.newline,x=C.comments,I=C.step,A=C.preview,T=C.fastMode,D=null,L=!1,F=null==C.quoteChar?'"':C.quoteChar,j=F;if(void 0!==C.escapeChar&&(j=C.escapeChar),("string"!=typeof S||-1<v.BAD_DELIMITERS.indexOf(S))&&(S=","),x===S)throw new Error("Comment character same as delimiter");!0===x?x="#":("string"!=typeof x||-1<v.BAD_DELIMITERS.indexOf(x))&&(x=!1),"\n"!==O&&"\r"!==O&&"\r\n"!==O&&(O="\n");var z=0,M=!1;this.parse=function(i,t,r){if("string"!=typeof i)throw new Error("Input must be a string");var n=i.length,e=S.length,s=O.length,a=x.length,o=U(I),h=[],u=[],d=[],f=z=0;if(!i)return w();if(T||!1!==T&&-1===i.indexOf(F)){for(var l=i.split(O),c=0;c<l.length;c++){if(d=l[c],z+=d.length,c!==l.length-1)z+=O.length;else if(r)return w();if(!x||d.substring(0,a)!==x){if(o){if(h=[],k(d.split(S)),R(),M)return w()}else k(d.split(S));if(A&&A<=c)return h=h.slice(0,A),w(!0)}}return w()}for(var p=i.indexOf(S,z),g=i.indexOf(O,z),_=new RegExp(P(j)+P(F),"g"),m=i.indexOf(F,z);;)if(i[z]===F)for(m=z,z++;;){if(-1===(m=i.indexOf(F,m+1)))return r||u.push({type:"Quotes",code:"MissingQuotes",message:"Quoted field unterminated",row:h.length,index:z}),E();if(m===n-1)return E(i.substring(z,m).replace(_,F));if(F===j&&i[m+1]===j)m++;else if(F===j||0===m||i[m-1]!==j){-1!==p&&p<m+1&&(p=i.indexOf(S,m+1));var y=v(-1===(g=-1!==g&&g<m+1?i.indexOf(O,m+1):g)?p:Math.min(p,g));if(i.substr(m+1+y,e)===S){d.push(i.substring(z,m).replace(_,F)),i[z=m+1+y+e]!==F&&(m=i.indexOf(F,z)),p=i.indexOf(S,z),g=i.indexOf(O,z);break}y=v(g);if(i.substring(m+1+y,m+1+y+s)===O){if(d.push(i.substring(z,m).replace(_,F)),b(m+1+y+s),p=i.indexOf(S,z),m=i.indexOf(F,z),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0);break}u.push({type:"Quotes",code:"InvalidQuotes",message:"Trailing quote on quoted field is malformed",row:h.length,index:z}),m++}}else if(x&&0===d.length&&i.substring(z,z+a)===x){if(-1===g)return w();z=g+s,g=i.indexOf(O,z),p=i.indexOf(S,z)}else if(-1!==p&&(p<g||-1===g))d.push(i.substring(z,p)),z=p+e,p=i.indexOf(S,z);else{if(-1===g)break;if(d.push(i.substring(z,g)),b(g+s),o&&(R(),M))return w();if(A&&h.length>=A)return w(!0)}return E();function k(e){h.push(e),f=z}function v(e){var t=0;return t=-1!==e&&(e=i.substring(m+1,e))&&""===e.trim()?e.length:t}function E(e){return r||(void 0===e&&(e=i.substring(z)),d.push(e),z=n,k(d),o&&R()),w()}function b(e){z=e,k(d),d=[],g=i.indexOf(O,z)}function w(e){if(C.header&&!t&&h.length&&!L){var s=h[0],a=Object.create(null),o=new Set(s);let n=!1;for(let r=0;r<s.length;r++){let i=s[r];if(a[i=U(C.transformHeader)?C.transformHeader(i,r):i]){let e,t=a[i];for(;e=i+"_"+t,t++,o.has(e););o.add(e),s[r]=e,a[i]++,n=!0,(D=null===D?{}:D)[e]=i}else a[i]=1,s[r]=i;o.add(i)}n&&console.warn("Duplicate headers found and renamed."),L=!0}return{data:h,errors:u,meta:{delimiter:S,linebreak:O,aborted:M,truncated:!!e,cursor:f+(t||0),renamedHeaders:D}}}function R(){I(w()),h=[],u=[]}},this.abort=function(){M=!0},this.getCharIndex=function(){return z}}function g(e){var t=e.data,i=o[t.workerId],r=!1;if(t.error)i.userError(t.error,t.file);else if(t.results&&t.results.data){var n={abort:function(){r=!0,_(t.workerId,{data:[],errors:[],meta:{aborted:!0}})},pause:m,resume:m};if(U(i.userStep)){for(var s=0;s<t.results.data.length&&(i.userStep({data:t.results.data[s],errors:t.results.errors,meta:t.results.meta},n),!r);s++);delete t.results}else U(i.userChunk)&&(i.userChunk(t.results,n,t.file),delete t.results)}t.finished&&!r&&_(t.workerId,t.results)}function _(e,t){var i=o[e];U(i.userComplete)&&i.userComplete(t),i.terminate(),delete o[e]}function m(){throw new Error("Not implemented.")}function b(e){if("object"!=typeof e||null===e)return e;var t,i=Array.isArray(e)?[]:{};for(t in e)i[t]=b(e[t]);return i}function y(e,t){return function(){e.apply(t,arguments)}}function U(e){return"function"==typeof e}return v.parse=function(e,t){var i=(t=t||{}).dynamicTyping||!1;U(i)&&(t.dynamicTypingFunction=i,i={});if(t.dynamicTyping=i,t.transform=!!U(t.transform)&&t.transform,!t.worker||!v.WORKERS_SUPPORTED)return i=null,v.NODE_STREAM_INPUT,"string"==typeof e?(e=(e=>65279!==e.charCodeAt(0)?e:e.slice(1))(e),i=new(t.download?f:c)(t)):!0===e.readable&&U(e.read)&&U(e.on)?i=new p(t):(n.File&&e instanceof File||e instanceof Object)&&(i=new l(t)),i.stream(e);(i=(()=>{var e;return!!v.WORKERS_SUPPORTED&&(e=(()=>{var e=n.URL||n.webkitURL||null,t=r.toString();return v.BLOB_URL||(v.BLOB_URL=e.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ","(",t,")();"],{type:"text/javascript"})))})(),(e=new n.Worker(e)).onmessage=g,e.id=h++,o[e.id]=e)})()).userStep=t.step,i.userChunk=t.chunk,i.userComplete=t.complete,i.userError=t.error,t.step=U(t.step),t.chunk=U(t.chunk),t.complete=U(t.complete),t.error=U(t.error),delete t.worker,i.postMessage({input:e,config:t,workerId:i.id})},v.unparse=function(e,t){var n=!1,_=!0,m=",",y="\r\n",s='"',a=s+s,i=!1,r=null,o=!1,h=((()=>{if("object"==typeof t){if("string"!=typeof t.delimiter||v.BAD_DELIMITERS.filter(function(e){return-1!==t.delimiter.indexOf(e)}).length||(m=t.delimiter),"boolean"!=typeof t.quotes&&"function"!=typeof t.quotes&&!Array.isArray(t.quotes)||(n=t.quotes),"boolean"!=typeof t.skipEmptyLines&&"string"!=typeof t.skipEmptyLines||(i=t.skipEmptyLines),"string"==typeof t.newline&&(y=t.newline),"string"==typeof t.quoteChar&&(s=t.quoteChar),"boolean"==typeof t.header&&(_=t.header),Array.isArray(t.columns)){if(0===t.columns.length)throw new Error("Option columns is empty");r=t.columns}void 0!==t.escapeChar&&(a=t.escapeChar+s),t.escapeFormulae instanceof RegExp?o=t.escapeFormulae:"boolean"==typeof t.escapeFormulae&&t.escapeFormulae&&(o=/^[=+\-@\t\r].*$/)}})(),new RegExp(P(s),"g"));"string"==typeof e&&(e=JSON.parse(e));if(Array.isArray(e)){if(!e.length||Array.isArray(e[0]))return u(null,e,i);if("object"==typeof e[0])return u(r||Object.keys(e[0]),e,i)}else if("object"==typeof e)return"string"==typeof e.data&&(e.data=JSON.parse(e.data)),Array.isArray(e.data)&&(e.fields||(e.fields=e.meta&&e.meta.fields||r),e.fields||(e.fields=Array.isArray(e.data[0])?e.fields:"object"==typeof e.data[0]?Object.keys(e.data[0]):[]),Array.isArray(e.data[0])||"object"==typeof e.data[0]||(e.data=[e.data])),u(e.fields||[],e.data||[],i);throw new Error("Unable to serialize unrecognized input");function u(e,t,i){var r="",n=("string"==typeof e&&(e=JSON.parse(e)),"string"==typeof t&&(t=JSON.parse(t)),Array.isArray(e)&&0<e.length),s=!Array.isArray(t[0]);if(n&&_){for(var a=0;a<e.length;a++)0<a&&(r+=m),r+=k(e[a],a);0<t.length&&(r+=y)}for(var o=0;o<t.length;o++){var h=(n?e:t[o]).length,u=!1,d=n?0===Object.keys(t[o]).length:0===t[o].length;if(i&&!n&&(u="greedy"===i?""===t[o].join("").trim():1===t[o].length&&0===t[o][0].length),"greedy"===i&&n){for(var f=[],l=0;l<h;l++){var c=s?e[l]:l;f.push(t[o][c])}u=""===f.join("").trim()}if(!u){for(var p=0;p<h;p++){0<p&&!d&&(r+=m);var g=n&&s?e[p]:p;r+=k(t[o][g],p)}o<t.length-1&&(!i||0<h&&!d)&&(r+=y)}}return r}function k(e,t){var i,r;return null==e?"":e.constructor===Date?JSON.stringify(e).slice(1,25):(r=!1,o&&"string"==typeof e&&o.test(e)&&(e="'"+e,r=!0),i=e.toString().replace(h,a),(r=r||!0===n||"function"==typeof n&&n(e,t)||Array.isArray(n)&&n[t]||((e,t)=>{for(var i=0;i<t.length;i++)if(-1<e.indexOf(t[i]))return!0;return!1})(i,v.BAD_DELIMITERS)||-1<i.indexOf(m)||" "===i.charAt(0)||" "===i.charAt(i.length-1))?s+i+s:i)}},v.RECORD_SEP=String.fromCharCode(30),v.UNIT_SEP=String.fromCharCode(31),v.BYTE_ORDER_MARK="\ufeff",v.BAD_DELIMITERS=["\r","\n",'"',v.BYTE_ORDER_MARK],v.WORKERS_SUPPORTED=!s&&!!n.Worker,v.NODE_STREAM_INPUT=1,v.LocalChunkSize=10485760,v.RemoteChunkSize=5242880,v.DefaultDelimiter=",",v.Parser=E,v.ParserHandle=i,v.NetworkStreamer=f,v.FileStreamer=l,v.StringStreamer=c,v.ReadableStreamStreamer=p,n.jQuery&&((d=n.jQuery).fn.parse=function(o){var i=o.config||{},h=[];return this.each(function(e){if(!("INPUT"===d(this).prop("tagName").toUpperCase()&&"file"===d(this).attr("type").toLowerCase()&&n.FileReader)||!this.files||0===this.files.length)return!0;for(var t=0;t<this.files.length;t++)h.push({file:this.files[t],inputElem:this,instanceConfig:d.extend({},i)})}),e(),this;function e(){if(0===h.length)U(o.complete)&&o.complete();else{var e,t,i,r,n=h[0];if(U(o.before)){var s=o.before(n.file,n.inputElem);if("object"==typeof s){if("abort"===s.action)return e="AbortError",t=n.file,i=n.inputElem,r=s.reason,void(U(o.error)&&o.error({name:e},t,i,r));if("skip"===s.action)return void u();"object"==typeof s.config&&(n.instanceConfig=d.extend(n.instanceConfig,s.config))}else if("skip"===s)return void u()}var a=n.instanceConfig.complete;n.instanceConfig.complete=function(e){U(a)&&a(e,n.file,n.inputElem),u()},v.parse(n.file,n.instanceConfig)}}function u(){h.splice(0,1),e()}}),a&&(n.onmessage=function(e){e=e.data;void 0===v.WORKER_ID&&e&&(v.WORKER_ID=e.workerId);"string"==typeof e.input?n.postMessage({workerId:v.WORKER_ID,results:v.parse(e.input,e.config),finished:!0}):(n.File&&e.input instanceof File||e.input instanceof Object)&&(e=v.parse(e.input,e.config))&&n.postMessage({workerId:v.WORKER_ID,results:e,finished:!0})}),(f.prototype=Object.create(u.prototype)).constructor=f,(l.prototype=Object.create(u.prototype)).constructor=l,(c.prototype=Object.create(c.prototype)).constructor=c,(p.prototype=Object.create(u.prototype)).constructor=p,v});
+</script><script>
+const base=__DATA__,token='LOCAL_TOKEN',server=token.length===48,$=id=>document.getElementById(id),E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pct=v=>(v*100).toFixed(2)+'%',num=i=>(''+(i+1)).padStart(3,'0')
+let D=base,x=[],src=0,rows=[],records=[],selected,edited=false,fileText='',previewData,uncertain=0
+function active(id,k){Array.from($(id).children).forEach((b,i)=>b.classList.toggle('on',i===k))}
+function go(k){document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==k);$('page').textContent=pages[k];active('nav',k===5?1:k===6?5:k===7?3:k);if(k===3)renderCohort();if(k===4)historyView();window.scrollTo(0,0)}
+function bar(name,v,t,color='#4075f3'){return '<div class="row"><span>'+E(name)+'</span><b>'+E(t)+'</b></div><div class="track"><div style="background:'+color+';width:'+v+'%"></div></div>'}
+function visible(v,i,r=D){return v===null?'Missing':r.choices[r.names[i]]?.[v]??v}
+function saveFile(data,type,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+// Standalone mode uses local randomized trees. Python mode retains scikit-learn.
+function readCSV(text){
+ const parsed=Papa.parse(text.replace(/^\uFEFF/,''),{skipEmptyLines:'greedy',delimitersToGuess:[',',';','\t','|']})
+ if(parsed.errors.length||!parsed.data.length)throw Error('Check delimiter, quotes and header row. Use CSV, not an Excel workbook.')
+ const cols=parsed.data.shift().map(v=>v.trim().toLowerCase())
+ if(cols.some(k=>!k||k.length>60||k in Object.prototype)||new Set(cols).size!==cols.length)throw Error('Use distinct, nonempty column names, each at most 60 characters.')
+ const data=parsed.data.map((r,i)=>{
+ if(r.length!==cols.length)throw Error('Row '+(i+2)+' has '+r.length+' columns. Expected '+cols.length+'.')
+ return r.map(v=>v.trim())})
+ if(!data.length||data.length>5000)throw Error('Use 1–5000 data rows.')
+ return {cols,data}
+}
+function inspectCSV(parsed){
+ let cols=parsed.cols, targets={},missing=cols.map(()=>0)
+ if(cols.length<2||cols.length>65||parsed.data.length<20)throw Error('Training requires 20–5,000 labelled rows and 2–65 columns. For individual samples use Predict → Predict from CSV.')
+ let data=parsed.data.map(r=>r.map((v,i)=>{
+ v=v.toLowerCase()
+ if(['','?','na','nan','n/a','null'].includes(v)){missing[i]++;return null}
+ return v}))
+ cols.forEach((k,i)=>{let u=[...new Set(data.map(r=>r[i]))];if(!missing[i]&&u.length===2)targets[k]=u.sort()})
+ return {cols,count:data.length,missing,targets,data,sample:data.slice(0,5)}
+}
+async function localFit(req){
+ const {cols,data,targets}=previewData,{target,positive,inputs:names}=req
+ if(!names.length)throw Error('Choose at least one input column.')
+ const keys=names.map(k=>cols.indexOf(k)),column=cols.indexOf(target),choices={},options={}
+ let seen=new Map(),X=[],Y=[]
+ const enc=keys.map((j,i)=>{
+ const vals=[...new Set(data.map(r=>r[j]).filter(v=>v!==null))].sort()
+ if(vals.length<2)throw Error('Uncheck empty or constant column '+names[i])
+ if(vals.every(v=>Number.isFinite(+v)&&Math.abs(+v)<1e30))return v=>+v
+ if(vals.length!==2)throw Error('Check '+names[i]+'. Only numerical or two-category inputs are supported.')
+ choices[names[i]]=options[names[i]]=vals
+ return v=>vals.indexOf(v)
+ })
+ for(let row of data){
+ const r=keys.map((j,i)=>row[j]===null?null:enc[i](row[j])),y=+(row[column]===positive),key=JSON.stringify(r)
+ if(r.every(v=>v===null))throw Error('Remove rows without inputs.')
+ if(seen.has(key)){if(seen.get(key)!==y)throw Error('Identical inputs have conflicting labels. Select more features.');continue}
+ seen.set(key,y);X.push(r);Y.push(y)
+ }
+ let seed=42
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const groups=[0,1].map(c=>shuffle(Y.map((v,i)=>v===c?i:-1).filter(i=>i>=0)))
+ const counts=groups.map(g=>g.length)
+ if(X.length<20||Math.min(...counts)<8)throw Error('After removing duplicates, use 20 or more records and at least 8 per class.')
+ let test=[],train=[],folds=Array.from({length:5},()=>[])
+ groups.forEach(g=>{let n=Math.round(g.length*.2);test.push(...g.slice(0,n));g.slice(n).forEach((i,j)=>{train.push(i);folds[j%5].push(i)})})
+ test=[test[0],test[Math.round(counts[0]*.2)],...test.filter((v,i)=>i!==0&&i!==Math.round(counts[0]*.2))]
+ const limits=[[],[]]
+ names.forEach((k,i)=>{let vals=X.map(r=>r[i]).filter(v=>v!==null);limits[0].push(Math.min(...vals));limits[1].push(Math.max(...vals))})
+ function prepare(ids){
+ const defaults=names.map((k,i)=>{
+ let a=ids.map(j=>X[j][i]).filter(v=>v!==null).sort((a,b)=>a-b)
+ if(!a.length)return 0
+ if(choices[k]||['al','su','sg'].includes(k)){
+ let counts=new Map(),best=a[0]
+ for(let v of a){counts.set(v,(counts.get(v)||0)+1);if(counts.get(v)>counts.get(best))best=v}
+ return best}
+ return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2
+ })
+ return {defaults,V:X.map(r=>r.map((v,i)=>Math.fround(v??defaults[i])))}
+ }
+ function grow(ids,V,depth,limit,ntry,tree){
+ const n=ids.length,pos=ids.reduce((s,j)=>s+Y[j],0),node=[-1,-1,-1,0,pos/n],id=tree.push(node)-1
+ if(!pos||pos===n||depth>=limit||n<4)return id
+ let best=0,feature=-1,threshold
+ const cols=shuffle(names.map((_,i)=>i))
+ for(let k of cols){
+ let low=Infinity,high=-Infinity
+ for(let j of ids){let v=V[j][k];if(v<low)low=v;if(v>high)high=v}
+ if(low===high)continue
+ let t=low+(high-low)*rand(),left=0,hits=0
+ for(let j of ids)if(V[j][k]<=t){left++;hits+=Y[j]}
+ if(left&&left<n){
+ let gain=(hits-left*pos/n)**2/(left*(n-left))
+ if(gain>best){best=gain;feature=k;threshold=t}
+ }
+ if(--ntry<=0&&feature>=0)break
+ }
+ if(feature===-1)return id
+ let a=[],b=[]
+ for(let j of ids)(V[j][feature]<=threshold?a:b).push(j)
+ node[2]=feature;node[3]=threshold
+ node[0]=grow(a,V,depth+1,limit,Math.ceil(Math.sqrt(names.length)),tree)
+ node[1]=grow(b,V,depth+1,limit,Math.ceil(Math.sqrt(names.length)),tree)
+ return id
+ }
+ function trainForest(ids,V,depth,bag){
+ return Array.from({length:24},()=>{let t=[];grow(bag?ids.map(()=>ids[Math.floor(rand()*ids.length)]):ids,V,0,depth,Math.ceil(Math.sqrt(names.length)),t);return t})
+ }
+ function evaluate(trees,V,ids){
+ let cm=[[0,0],[0,0]],probabilities=ids.map(i=>predictTrees(V[i],trees))
+ probabilities.forEach((p,j)=>cm[Y[ids[j]]][+(p>.5)]++)
+ let [[tn,fp],[fn,tp]]=cm
+ return {cm,probabilities,m:[100*(tp+tn)/ids.length,100*tp/(tp+fp||1),100*tp/(tp+fn||1),200*tp/(2*tp+fn+fp||1)]}
+ }
+ const split=folds.map((valid,k)=>{let ids=folds.filter((_,i)=>i!==k).flat();return{ids,valid,...prepare(ids)}})
+ let cv={},scores={},configs=[],tick=()=>new Promise(resolve=>setTimeout(resolve,10))
+ for(let depth of [2,4,6,9,14])for(let bag of [false,true]){
+ let name=(bag?'Bagged trees':'Randomized trees')+' · depth '+depth
+ $('progress').textContent='Validating browser configuration '+(configs.length+1)+' of 10…'
+ await tick()
+ let result=[0,0,0]
+ for(let {ids,valid,V} of split){
+ let {m}=evaluate(trainForest(ids,V,depth,bag),V,valid)
+ ;[3,2,0].forEach((x,i)=>result[i]+=m[x]/5)
+ }
+ cv[name]=result;configs.push({name,depth,bag})
+ }
+ let winner=configs.slice().sort((a,b)=>cv[b.name][0]-cv[a.name][0]||cv[b.name][1]-cv[a.name][1]||cv[b.name][2]-cv[a.name][2])[0].name
+ let {defaults,V}=prepare(train),best
+ for(let {name,depth,bag} of configs){
+ const trees=trainForest(train,V,depth,bag),result=evaluate(trees,V,test)
+ scores[name]=result.m
+ if(name===winner)best={trees,cm:result.cm,probabilities:result.probabilities}
+ }
+ let classes=[targets[target].find(v=>v!==positive),positive].map(v=>v==='ckd'?'CKD':v==='notckd'?'Non-CKD':v)
+ return {...best,names,titles:names.map(k=>base.titles[base.names.indexOf(k)]||k),choices,options,defaults,rows:test.map(i=>X[i]),labels:test.map(i=>Y[i]),classes,limits,scores,cv,winner,count:X.length,counts,target,version:'local-'+Date.now().toString(36),missing:names.map((_,i)=>X.filter(r=>r[i]===null).length),removed:data.length-X.length}
+}
+function predictTrees(v,trees){
+ let sum=0
+ for(let tree of trees){let n=tree[0];while(n[0]>=0)n=tree[v[n[2]]<=n[3]?n[0]:n[1]];sum+=n[4]}
+ return sum/trees.length
+}
+
+function score(values){
+ const model=D.trees?D:(D.version===base.version?base:null)
+ if(!model)throw Error('Use the Python server for this model.')
+ return predictTrees(values.map((a,i)=>Math.fround(a??model.defaults[i])),model.trees)
+}
+async function api(action,body={}){
+ let res=await fetch('/'+action,{method:'POST',headers:{'X-Session':token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+ let obj;try{obj=await res.json()}catch{throw Error('Local server rejected the request (HTTP '+res.status+'). Restart launch.py and open the printed URL.')}if(!res.ok)throw Error(obj.error||('HTTP '+res.status));return obj
+}
+function init(d){
+ D=d;let v=D.scores[D.winner],n=D.rows.length
+ $('subtitle').textContent=D.winner+' · '+D.names.length+' features · Dataset '+D.version
+ $('summary').innerHTML=[['Records',D.count],['Input features',D.names.length],['5-fold F1',D.cv[D.winner][0].toFixed(2)+'%'],['Test accuracy',v[0].toFixed(2)+'%']].map(([s,t],i)=>'<article><span class="tile">'+icon(7+i)+'</span><div><small>'+s+'</small><b>'+t+'</b></div></article>').join('')
+ $('distribution').innerHTML='<div class="ring" style="background:conic-gradient(#4075f3 '+pct(D.counts[0]/D.count)+',#ff9158 0)"><b>'+D.count+'<small>records</small></b></div><div style="margin:auto">'+D.classes.map((s,i)=>'<b class="'+(i?'pink':'teal')+'">● '+E(s)+'</b><p>'+D.counts[i]+' · '+pct(D.counts[i]/D.count)+'</p>').join('<br>')+'</div>'
+ let sorted=Object.keys(D.cv).sort((a,b)=>D.cv[b][0]-D.cv[a][0]||D.cv[b][1]-D.cv[a][1]||D.cv[b][2]-D.cv[a][2])
+ $('acc').innerHTML=sorted.slice(0,3).map(k=>bar(k,D.cv[k][0],D.cv[k][0].toFixed(2)+'%')).join('')
+ $('method').textContent=D.winner+' selected · '+(D.count-n)+' train / '+n+' test · Positive class: '+D.classes[1]+' · Duplicates removed: '+D.removed
+ $('comparison').innerHTML='<tr><th>Classifier</th><th>CV F1</th><th>CV accuracy</th><th>Test accuracy</th><th>Precision</th><th>Recall</th><th>Test F1</th></tr>'+sorted.map(k=>'<tr><td>'+(k===D.winner?'<b>✓ '+k+'</b>':k)+'</td>'+[D.cv[k][0],D.cv[k][2],...D.scores[k]].map(s=>'<td>'+s.toFixed(2)+'%</td>').join('')+'</tr>').join('')
+ $('matrix').innerHTML='<tr><th>Actual ↓ / Predicted →</th>'+D.classes.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr>'+D.cm.map((r,i)=>'<tr><td>'+E(D.classes[i])+'</td>'+r.map((v,j)=>'<td style="background:'+(i===j?'#def4ed':'#fceef2')+'">'+v+'</td>').join('')+'</tr>').join('')
+ $('counts').textContent=(D.cm[0][0]+D.cm[1][1])+' of '+n+' correct · '+D.cm[1][0]+' false negatives · '+D.cm[0][1]+' false positives'
+ $('rank').innerHTML='<p>'+D.missing.reduce((a,b)=>a+b,0)+' missing entries</p><br>'+D.names.map((k,i)=>i).sort((a,b)=>D.missing[b]-D.missing[a]).slice(0,5).map(i=>bar(D.titles[i],100*D.missing[i]/D.count,D.missing[i])).join('')
+ $('groups').innerHTML=Array.from({length:Math.ceil(D.names.length/8)},(_,i)=>'<button onclick="group('+i+')">Fields '+(i*8+1)+'–'+Math.min(i*8+8,D.names.length)+'</button>').join('')
+ uncertain=D.probabilities?D.probabilities.reduce((j,p,i)=>Math.abs(p-.5)<Math.abs(D.probabilities[j]-.5)?i:j,0):0
+ document.querySelector('[onclick="demo(uncertain)"]').hidden=!D.probabilities
+ setupExplorer();rows=[];$('file').value='';$('info').textContent='Include all active input headers. Extra columns are ignored.';$('alias').value='';source(0)
+}
+async function previewCSV(){
+ $('setup').hidden=true;$('progress').textContent='';let f=$('dataset').files[0];if(!f)return
+ try{
+ if(!f||f.size>3500000)throw Error('Select a CSV under 3.5 MB.')
+ $('stats').textContent='Reading '+f.name+'…'
+ let parsed=readCSV(await f.text())
+ fileText=Papa.unparse([parsed.cols,...parsed.data])
+ let d=previewData=server?await api('preview',{csv:fileText}):inspectCSV(parsed)
+ $('stats').textContent=d.count+' records · '+d.cols.length+' columns · '+d.missing.reduce((a,b)=>a+b,0)+' missing entries · First five rows below'
+ $('preview').innerHTML='<table><tr>'+d.cols.map((k,i)=>'<th>'+E(k)+'<br>'+d.missing[i]+' missing</th>').join('')+'</tr>'+d.sample.map(r=>'<tr>'+r.map(v=>'<td>'+E(v??'—')+'</td>').join('')+'</tr>').join('')+'</table>'
+ let keys=Object.keys(d.targets)
+ if(!keys.length)throw Error('No complete binary target found. For unlabelled records, use Predict → Predict from CSV.')
+ $('target').replaceChildren(...keys.map(k=>new Option(k,k)));$('target').value=keys.find(k=>['classification','target','class','label','outcome'].includes(k))||keys.at(-1)
+ targetChanged();$('setup').hidden=false
+ }catch(e){$('dataset').value='';$('stats').textContent=e.message}
+}
+function targetChanged(){
+ let t=$('target').value,opts=previewData.targets[t]
+ $('positive').replaceChildren(...opts.map(k=>new Option(k,k)));$('positive').value=opts.find(k=>['yes','1','1.0','ckd','positive'].includes(k))||opts.at(-1)
+ $('cols').replaceChildren()
+ previewData.cols.filter(c=>c!==t).forEach(c=>{let l=document.createElement('label'),f=document.createElement('input');f.type='checkbox';f.value=c;f.checked=!['id','name','patient_id','index','classification','class','target','label','outcome'].includes(c)&&!c.startsWith('unnamed');l.append(f,' '+c);$('cols').append(l)})
+}
+async function fit(){
+ $('fit').disabled=$('restore').disabled=$('dataset').disabled=true
+ $('progress').textContent='Training with five-fold cross-validation. Keep this tab open.'
+ try{
+ let request={csv:fileText,target:$('target').value,positive:$('positive').value,inputs:Array.from($('cols').querySelectorAll('input:checked'),e=>e.value)}
+ let d=server?await api('train',request):await localFit(request)
+ init(d);$('progress').textContent='Active model: '+D.winner+' · '+D.version;go(3)
+ }catch(e){$('progress').textContent=e.message}finally{$('fit').disabled=$('restore').disabled=$('dataset').disabled=false}
+}
+async function resetBase(){init(server?await api('reset'):base);$('dataset').value='';$('setup').hidden=true;$('stats').textContent='Choose a labelled CSV to train a new model.';$('progress').textContent='Original dataset restored.';go(0)}
+function demo(i){source(0);$('samples').value=i;choose();go(1)}
+function source(k){
+ src=k;active('sources',k);$('importBox').hidden=k!==1;$('samples').hidden=k===2
+ $('samples').replaceChildren(...(k===0?D.rows:k===1?rows:[]).map((r,i)=>new Option(k===0?'Test sample '+num(i):'CSV row '+(i+1),i)));choose()
+}
+function choose(){
+ let r=(src===0?D.rows:rows)[$('samples').value]
+ x=src===2||!r?Array(D.names.length).fill(null):r.slice();edited=false;$('egfr').value='';$('acr').value='';$('chronic').checked=false
+ $('error').textContent='';$('run').disabled=src===1&&!r;group(0);statusText()
+}
+function statusText(){$('coverage').firstChild.style.width=pct(x.filter(v=>v!==null).length/x.length);$('changed').textContent=x.filter(v=>v===null).length+' missing of '+x.length+' fields'+(edited?' · Edited example':'')}
+function group(k){
+ active('groups',k);$('fields').replaceChildren()
+ for(let i=k*8;i<Math.min(k*8+8,x.length);i++){
+ let key=D.names[i],opts=D.options[key],l=document.createElement('label'),f=document.createElement(opts?'select':'input')
+ l.append(D.titles[i])
+ if(opts)f.replaceChildren(new Option('Missing',''),...opts.map((v,j)=>new Option(v,D.choices[key]?j:v)))
+ else{f.type='number';f.step='any';f.placeholder='Missing'}
+ f.value=x[i]??'';f.oninput=()=>{x[i]=f.value===''?null:+f.value;edited=true;statusText();$('error').textContent=''}
+ let note=document.createElement('small');note.textContent=key+' · Fallback: '+visible(D.defaults[i],i);l.append(f,note);$('fields').append(l)
+ }
+}
+function sampleCSV(){saveFile(Papa.unparse([D.names,...D.rows.slice(0,6).map(r=>r.map((v,i)=>v===null?'':visible(v,i)))],{escapeFormulae:true}),'text/csv','Demo_Samples.csv')}
+async function parseFile(){
+ let f=$('file').files[0];rows=[];source(1)
+ try{
+ if(!f||f.size>3500000)throw Error('Use a CSV under 3.5 MB.')
+ let result=readCSV(await f.text())
+ let header=result.cols
+ let idx=D.names.map(k=>{if(header.filter(h=>h===k).length!==1)throw Error('Missing or duplicate column: '+k);return header.indexOf(k)})
+ if(!result.data.length||result.data.length>5000)throw Error('Use 1–5000 records.')
+ rows=result.data.map((r,i)=>{
+ if(r.length!==header.length)throw Error('Check row '+(i+1))
+ return idx.map(j=>{let v=r[j].trim().toLowerCase(),key=header[j]
+ if(['','?','nan','null','na','n/a'].includes(v))return null
+ let val=D.choices[key]?D.choices[key].indexOf(v):+v
+ if(D.choices[key]&&val<0&&['0','1'].includes(v))val=+v
+ if(!Number.isFinite(val)||(D.choices[key]&&val<0))throw Error('Check '+key+' in row '+(i+1))
+ return val})})
+ $('info').textContent=rows.length+' rows loaded. Choose one below.';source(1)
+ }catch(e){$('info').textContent=e.message;$('file').value=''}
+}
+function persist(){try{localStorage.setItem('KidneyScope_v1',JSON.stringify(records))}catch{$('notice').textContent='Storage unavailable. History is temporary.'}}
+async function run(){
+ $('error').textContent=''
+ let j=x.findIndex((v,i)=>v!==null&&(v<D.limits[0][i]||v>D.limits[1][i]||(!D.choices[D.names[i]]&&D.options[D.names[i]]&&!D.options[D.names[i]].includes(v))))
+ if(j>=0){group(Math.floor(j/8));$('error').textContent='Check '+D.titles[j]+' · dataset range '+D.limits[0][j]+' to '+D.limits[1][j];return}
+ if(x.every(v=>v===null)){$('error').textContent='Enter at least one value.';return}
+ let i=+$('samples').value,idx=src===0&&!edited?i:null
+ let q={alias:$('alias').value.trim()||'Demo',idx,x:x.slice(),source:(src===0?'Test '+num(i):src===1?'CSV '+(i+1):'Manual')+(edited?' (edited)':''),version:D.version}
+ try{q.condition=conditionInputs()}catch(e){$('error').textContent=e.message;return}
+ $('run').disabled=true
+ try{
+ if(server) records=await api('predict',q)
+ else{
+ let p=score(x)
+ records.unshift({...q,condition:assessLocal(q.condition),explanation:pathLocal(x),p,c:+(p>.5),truth:idx===null?'Unavailable':D.classes[D.labels[idx]],id:'KS-'+Date.now().toString(36),date:new Date().toLocaleString('en-GB'),labels:D.classes,winner:D.winner,titles:D.titles,choices:D.choices,names:D.names})
+ records=records.slice(0,200);persist()
+ }
+ show(0)
+ }catch(e){$('error').textContent=e.message}finally{$('run').disabled=false}
+}
+function show(i){
+ let r=selected=records[i]
+ $('output').innerHTML='<div class="grid"><article><small>'+E(r.alias+' · '+r.id)+'</small><h1 class="'+(r.c?'pink':'teal')+'">'+E(r.labels[r.c])+'</h1><p>'+E(r.source+' · '+r.date)+'</p><hr>'+(r.p===null?'Class only · No probability estimate':bar(r.labels[0],100*(1-r.p),pct(1-r.p))+bar(r.labels[1],100*r.p,pct(r.p),'#ff9158'))+'<p>Recorded class · '+E(r.truth)+'</p><hr><button class="primary" onclick="pdf()">Download PDF</button></article><article><h3>'+E(r.winner)+'</h3><p>Dataset '+E(r.version)+' · '+r.x.filter(a=>a===null).length+' missing inputs filled</p><p class="hint">The result classifies a dataset example. It cannot establish a diagnosis, disease stage or future risk. Missing values may affect the result.</p><hr><button onclick="go(4)">View history</button></article></div><article><h3>Input record</h3><table>'+r.x.map((v,j)=>'<tr><td>'+E(r.titles[j])+'</td><td>'+E(visible(v,j,r))+'</td></tr>').join('')+'</table></article>'
+ $('output').lastElementChild.insertAdjacentHTML('beforebegin',readingsCard(r)+conditionCard(r)+explanationCard(r)+simpleAnswerCard(r));go(5)
+}
+function historyView(){
+ $('log').innerHTML=records.some(matches)?'<table><tr><th>Case</th><th>Date</th><th>Model</th><th>Prediction</th><th>Report</th></tr>'+records.map((r,i)=>!matches(r)?'':'<tr><td>'+E(r.alias+' · '+r.id)+'</td><td>'+E(r.date)+'</td><td>'+E(r.winner)+'</td><td>'+E(r.labels[r.c])+'</td><td><button onclick="show('+i+')">View</button> <button onclick="pdf('+i+')">PDF</button></td></tr>').join('')+'</table>':'No matching predictions.'
+}
+async function wipe(){if(confirm('Delete all saved predictions in this mode?')){records=server?await api('clear'):[];if(!server)persist();historyView();selected=null;$('output').innerHTML='Run a prediction to view results.'}}
+function pdf(i){
+ let r=i===undefined?selected:records[i],c=r.c
+ let canvas=document.createElement('canvas');canvas.width=1240;canvas.height=1754
+ let ctx=canvas.getContext('2d')
+ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ const line=(s,x,y,size=26,color='#22324c',w=1000)=>{ctx.fillStyle=color;ctx.font=size+'px Arial';ctx.fillText(s,x,y,w)}
+ rect(0,0,1240,1754,'white');rect(0,0,1240,210,'#173c9d')
+ line('KidneyScope   /   CKD Classification',70,95,48,'white')
+ line('Academic sample report   •   '+r.id+'   •   '+r.date,70,158,26,'white')
+ line('Demo: '+r.alias+'     Source: '+r.source,70,270)
+ line('Dataset: '+r.version+'     Model: '+r.winner,70,322)
+ rect(70,365,1100,210,'#edf3ff');line(r.labels[c],105,430,42,c?'#b5325f':'#245ada')
+ line(r.p===null?'Class only':r.labels[1]+' score: '+pct(r.p),105,493)
+ line('Recorded class: '+r.truth+'    Missing inputs filled: '+r.x.filter(v=>v===null).length,105,545)
+ let half=Math.ceil(r.x.length/2),step=Math.min(62,800/half),size=Math.min(23,step*.75)
+ for(let j=0;j<r.x.length;j++){
+ let left=70+560*Math.floor(j/half),y=640+(j%half)*step
+ if((j%half)%2===0)rect(left,y-25,540,step,'#f3f6fa')
+ line(r.titles[j],left+5,y,size,'#22324c',357);line(String(visible(r.x[j],j,r)),left+375,y,size,'#245ada',158)
+ }
+ let condition=r.condition
+ if(condition)line('Reported eGFR: '+(condition.egfr??'not supplied')+' | GFR: '+condition.gfr+' | ACR: '+(condition.acr??'not supplied')+' | '+condition.albuminuria,70,1394,22)
+ if(r.explanation?.factors.length)line('Top score changes: '+r.explanation.factors.slice(0,3).map(f=>f.name+' '+(100*f.delta).toFixed(1)+' pp').join(' | '),70,1432,19)
+ line('Academic demonstration only. Do not use for diagnosis.',70,1500,32)
+ line('Scores describe dataset classes. They do not estimate future disease risk.',70,1560)
+ line('CodeAvengers   /   MITS Gwalior   /   Python for Biomedical Engineering',70,1660,24)
+ let jpg=atob(canvas.toDataURL('image/jpeg',.92).split(',')[1])
+ let stream='q 595 0 0 842 0 0 cm /Im1 Do Q\n'
+ let parts=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream']
+ let result='%PDF-1.4\n',xref='xref\n0 6\n0000000000 65535 f \n'
+ parts.forEach((v,k)=>{xref+=String(result.length).padStart(10,'0')+' 00000 n \n';result+=(k+1)+' 0 obj\n'+v+'\nendobj\n'})
+ result+=xref+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+result.length+'\n%%EOF'
+ saveFile(Uint8Array.from(result,ch=>ch.charCodeAt(0)),'application/pdf',r.id+'.pdf')
+}
+const paths=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M2 12h5l3-9 4 18 3-9h5',
+'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+'M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v6l4 2',
+'M6 20h12M12 20v-8M8 3h8l-2 9h-4z',
+'M2 5h8v14H2z M14 5h8v14h-8z M5 9h2m10 0h2M5 13h2m10 0h2',
+'M3 6a9 3 0 0 1 18 0 9 3 0 0 1-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',
+'M4 4h16v16H4zM4 10h16M10 4v16',
+'M12 3a9 9 0 1 0 .01 0 M12 7a5 5 0 1 0 .01 0M12 12h.01',
+'M12 2l8 3v7q0 6-8 10Q4 18 4 12V5zM8 12l3 3 5-6',
+'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z',
+'M12 3v18M3 12h18',
+'M12 2a10 10 0 1 1-.01 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01']
+function icon(k){return '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const pages=['Overview','Predict','Train on CSV','Analysis','History','Prediction result','Explore']
+function theme(toggle){
+ if(toggle)document.body.classList.toggle('dark')
+ const dark=document.body.classList.contains('dark')
+ $('theme').innerHTML=icon(11)+(dark?'Light mode':'Dark mode')
+ try{localStorage.setItem('ks_display',dark?'dark':'light')}catch{}
+}
+try{document.body.classList.toggle('dark',localStorage.getItem('ks_display')==='dark')}catch{}
+theme(false)
+$('guide').innerHTML=icon(13)+' Guide'
+$('new').innerHTML=icon(12)+'New prediction'
+$('dataBtn').innerHTML=icon(2)+'Train on CSV'
+function setupExplorer(){
+ $('feature').replaceChildren(...D.titles.map((t,i)=>new Option(t,i)))
+ $('feature').value=Math.max(0,D.names.indexOf('hemo'))
+ for(const [i,id] of ['leftCase','rightCase'].entries()){
+  $(id).replaceChildren(...D.rows.map((r,j)=>new Option('Sample '+num(j),j)));$(id).value=i
+ }
+ histogram();compare();leaders()
+}
+function leaders(){
+ let k=+$('metric').value
+ let ranked=Object.keys(D.cv).map(n=>[n,k===0?D.cv[n][0]:D.scores[n][k-1]]).sort((a,b)=>b[1]-a[1])
+ $('acc').innerHTML=ranked.slice(0,3).map(([name,value],i)=>bar(name,value,value.toFixed(2)+'%',['#3467f2','#6c8ff2','#99b6fa'][i])).join('')
+}
+function histogram(){
+ const j=+$('feature').value,key=D.names[j],opts=D.options[key],vals=D.rows.map(r=>r[j]).filter(v=>v!==null)
+ const lo=vals.length?Math.min(...vals):0,hi=vals.length?Math.max(...vals):0,categorical=opts&&opts.length<=8
+ let n=categorical?opts.length:lo===hi?1:6
+ const bins=Array.from({length:n},()=>[0,0])
+ D.rows.forEach((r,m)=>{let v=r[j];if(v===null)return
+  const k=categorical?(D.choices[key]?v:opts.indexOf(v)):n===1?0:Math.min(n-1,Math.floor(n*(v-lo)/(hi-lo)))
+  bins[k][D.labels[m]]++
+ })
+ const max=Math.max(1,...bins.flat()),fmt=v=>Number(v.toPrecision(4))
+ $('plotBox').innerHTML='<div class="plot">'+bins.map(b=>'<div class="bucket">'+b.map((v,i)=>'<div title="'+v+' records" style="height:'+v/max*85+'%;background:'+(i?'#ff9158':'#4075f3')+'"><small>'+v+'</small></div>').join('')+'</div>').join('')+'</div><div class="axis">'+bins.map((b,i)=>'<small>'+E(categorical?opts[i]:n===1?lo:fmt(lo+i*(hi-lo)/n)+'–'+fmt(lo+(i+1)*(hi-lo)/n))+'</small>').join('')+'</div>'
+ $('legend').innerHTML='<b class="teal">● '+E(D.classes[0])+'</b> &nbsp; <b class="pink">● '+E(D.classes[1])+'</b>'
+ $('obs').textContent=vals.length+' observed values · '+(D.rows.length-vals.length)+' missing values excluded'
+ $('range').innerHTML=vals.length?D.classes.map((name,i)=>{
+ let a=D.rows.map((r,m)=>D.labels[m]===i?r[j]:null).filter(v=>v!==null).sort((a,b)=>a-b)
+ let value='No observations'
+ if(a.length){
+ if(categorical){let top=bins.map(b=>b[i]);value=opts[top.indexOf(Math.max(...top))]}
+ else value=fmt((a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2)
+ }
+ return '<p>'+E(name)+' · '+(categorical?'Most common':'Median')+'</p><h2>'+E(value)+'</h2>'
+ }).join('<hr>'):'No values available'
+}
+function compare(){
+ let ids=[+$('leftCase').value,+$('rightCase').value]
+ const tr=(name,f)=>'<tr><td>'+E(name)+'</td>'+ids.map(i=>'<td>'+E(f(i))+'</td>').join('')+'</tr>'
+ $('pairs').innerHTML='<tr><th>Measurement</th>'+ids.map(i=>'<th>Sample '+num(i)+'</th>').join('')+'</tr>'+tr('Recorded class',i=>D.classes[D.labels[i]])+(D.probabilities?tr(D.classes[1]+' model score',i=>pct(D.probabilities[i])):'')+tr('Missing inputs',i=>D.rows[i].filter(x=>x===null).length)+D.titles.map((t,j)=>$('diff').checked&&D.rows[ids[0]][j]===D.rows[ids[1]][j]?'':tr(t,i=>visible(D.rows[i][j],j))).join('')
+}
+function exportCSV(kind){
+ let metrics=kind==='metrics'
+ const data=metrics?[['Classifier','CV F1 (%)','CV recall (%)','CV accuracy (%)','Test accuracy (%)','Precision (%)','Recall (%)','F1 (%)'],...Object.keys(D.cv).map(n=>[n,...D.cv[n],...D.scores[n]])]:[['ID','Alias','Date','Model','Dataset','Predicted','Recorded','Positive class','Positive score'],...records.filter(matches).map(r=>[r.id,r.alias,r.date,r.winner,r.version,r.labels[r.c],r.truth,r.labels[1],r.p])]
+ saveFile(Papa.unparse(data,{escapeFormulae:true}),'text/csv','KidneyScope_'+kind+'.csv')
+}
+function conditionInputs(){
+ const val=(id,hi)=>{let raw=$(id).value.trim(); if(!raw)return null;
+ let n=Number(raw); if(!Number.isFinite(n)||n<0||n>hi)throw Error('Invalid '+id+' value');return n}
+ return {egfr:val('egfr',500),acr:val('acr',100000),chronic:$('chronic').checked}
+}
+const gfrBands=[[90,'G1','Normal or high'],[60,'G2','Mild reduction'],[45,'G3a','Mild to moderate reduction'],[30,'G3b','Moderate to severe reduction'],[15,'G4','Severe reduction'],[0,'G5','Kidney failure range']]
+function assessLocal(q){
+ let g=q.egfr,a=q.acr
+ let band=g===null?[0,'Not available','Not assessed']:gfrBands.find(b=>g>=b[0])
+ let ac=a===null?'Not available':a<30?'A1':a<=300?'A2':'A3'
+ let status=g===null||a===null?'Incomplete data: no CKD severity assessment.':!q.chronic?'Filtration and albuminuria categories only; persistence not established.':g>=60&&a<30?'These two markers alone do not establish CKD.':'Reported persistent markers; clinician confirmation and cause assessment still needed.'
+ return {...q,gfr:band[1],description:band[2],albuminuria:ac,status}
+}
+function pathLocal(values){
+ let model=D.trees?D:base,vals=values.map((v,i)=>Math.fround(v??model.defaults[i])),changes=values.map(()=>0),baseline=0,result=0
+ for(const tree of model.trees){
+   let n=tree[0];baseline+=n[4]
+   while(n[0]>=0){let child=tree[vals[n[2]]<=n[3]?n[0]:n[1]];changes[n[2]]+=child[4]-n[4];n=child}result+=n[4]
+ }
+ let len=model.trees.length
+ return {method:'Tree-path score decomposition',baseline:baseline/len,score:result/len,additive:true,factors:changes.map((c,i)=>({index:i,name:D.titles[i],value:values[i],imputed:values[i]===null,delta:c/len})).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))}
+}
+function conditionCard(r){
+ let c=r.condition||assessLocal({egfr:null,acr:null,chronic:false})
+ return '<article class="detailCard"><div class="row"><h3>Kidney filtration assessment</h3><span class="pill">Research only</span></div><div class="kidneyMetrics"><div><small>Reported eGFR</small><strong>'+E(c.egfr??'Not supplied')+'</strong><small>mL/min/1.73 m²</small></div><div><small>GFR category</small><strong>'+E(c.gfr)+'</strong><small>'+E(c.description)+'</small></div><div><small>Urine ACR</small><strong>'+E(c.acr??'Not supplied')+'</strong><small>mg/g · '+E(c.albuminuria)+'</small></div></div><div class="severityStrip">'+gfrBands.map((b,i)=>'<div class="'+(c.gfr===b[1]?'selectedBand':'')+'" style="--band:'+['#27a18c','#6ba850','#c6a83e','#e2923b','#e06845','#bf455e'][i]+'"><b>'+b[1]+'</b><small>'+['90+','60–89','45–59','30–44','15–29','Below 15'][i]+'</small></div>').join('')+'</div><p>'+E(c.status)+'</p><p class="hint">No percentage of kidney damage is calculated. eGFR and urine ACR are supplied separately; CKD requires clinical evaluation and evidence of persistence. <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank" rel="noopener noreferrer">KDIGO 2024 reference</a>.</p></article>'
+}
+const studyRanges={"sc": [0.6, 1.1, 145], "bu": [23.75, 44.0, 144], "hemo": [14.1, 16.2, 144], "bgr": [93.75, 123.25, 144], "bp": [60.0, 80.0, 148], "sg": [1.02, 1.025, 145], "al": [0.0, 0.0, 145], "su": [0.0, 0.0, 145], "sod": [138.0, 146.0, 145], "pot": [3.7, 4.9, 145], "pcv": [43.0, 50.0, 146], "wc": [6300.0, 9250.0, 143], "rc": [4.9, 5.9, 143]}
+function readingRows(r){
+ if(r.version!==base.version)return []
+ return r.names.flatMap((key,i)=>{
+ let ref=studyRanges[key];if(!ref)return []
+ let [lo,hi,n]=ref,v=r.x[i],status=v===null?'Missing':v>hi?'Zyada':v<lo?'Kam':'Beech mein'
+ let f=r.explanation?.factors.find(t=>t.index===i)
+ return [{key,name:r.titles[i],v,lo,hi,n,status,delta:f?.delta??null}]
+ })
+}
+function readingsCard(r){
+ let data=readingRows(r)
+ if(!data.length)return '<article><h3>Reading comparison</h3>Restore the original CKD dataset for this comparison.</article>'
+ let summary=['Zyada','Kam','Missing'].map(k=>'<p><b>'+k+' · </b>'+data.filter(t=>t.status===k).map(t=>E(t.name)+(t.v===null?'':' '+t.v)).join(', ')+'</p>').join('')
+ return '<article class="detailCard"><h3>Kaunsi readings zyada ya kam hain?</h3><p>Comparison: 150 Non-CKD dataset records ka middle 50% (25th–75th percentile). Ye lab ki normal range nahi hai.</p><div class="hint">'+summary+'</div><div class="actions">'+['All','Zyada','Kam','Missing'].map(k=>'<button onclick="filterReadings(this)">'+k+'</button>').join('')+'</div><div class="tableScroll"><table><tr><th>Reading</th><th>Value</th><th>Dataset range</th><th>Comparison</th><th>CKD score par asar</th></tr>'+data.map(t=>'<tr data-reading="'+t.status+'"><td>'+E(t.name)+'</td><td><b>'+(t.v??'—')+'</b></td><td>'+t.lo+' – '+t.hi+'</td><td class="'+(t.status==='Zyada'?'pink':t.status==='Kam'?'teal':'')+'">'+t.status+'</td><td>'+(t.v===null?'Imputed':t.delta===null?'—':(t.delta>0?'+':'')+(100*t.delta).toFixed(2)+' pp')+'</td></tr>').join('')+'</table></div><small>+ se CKD model score badha, − se ghata. pp = percentage points. Missing readings ko compare nahi kiya. Actual lab interpretation ke liye report ki reference range dekhein.</small></article>'
+}
+function filterReadings(b){b.closest('article').querySelectorAll('[data-reading]').forEach(row=>row.hidden=b.textContent!=='All'&&row.dataset.reading!==b.textContent)}
+
+function explanationCard(r){
+ let a=r.explanation
+ if(!a)return '<article class="detailCard"><h3>Prediction explanation</h3><p>Run a new prediction to calculate individual model contributions.</p></article>'
+ let fs=a.factors.filter(f=>Math.abs(f.delta)>1e-10).slice(0,8),max=Math.max(...fs.map(f=>Math.abs(f.delta)),.01)
+ return '<article class="detailCard"><div class="row"><h3>Why did the model predict this class?</h3><span class="pill">'+E(r.labels[1])+' score</span></div><p>'+E(a.method)+'</p>'+(a.baseline!==null?'<p class="hint">Mean root score: '+pct(a.baseline)+' → Model score: '+pct(a.score)+'. Signed path contributions add to the difference.</p>':'<p class="hint">Sensitivity compares each feature to its training fallback individually; changes do not add up.</p>')+
+ (fs.length?fs.map(f=>{let z=100*f.delta;return '<div class="factor"><div class="row"><span>'+E(f.name)+' <small>· '+E(f.imputed?'Missing / imputed':visible(f.value,f.index,r))+'</small></span><b class="'+(z>0?'pink':'teal')+'">'+(z>0?'+':'')+z.toFixed(2)+' pp</b></div><div class="factorTrack"><div class="factorAxis"></div><div style="background:'+(z>0?'#e68a51':'#328dca')+';left:'+(z>=0?50:50-50*Math.abs(f.delta)/max)+'%;width:'+50*Math.abs(f.delta)/max+'%"></div></div></div>'}).join(''):'<p>No probability-based individual factors available.</p>')+
+ '<p class="hint">Positive factors push the model score toward '+E(r.labels[1])+', negative factors push away. These are model influences, not medical causes or percent damage. Imputed values are marked.</p></article>'
+}
+const cohortFacts={"ckd": {"count": 250, "sc": 4.41, "bu": 72.39, "hemo": 10.65, "bgr": 175.42, "bp": 79.62}, "notckd": {"count": 150, "sc": 0.87, "bu": 32.8, "hemo": 15.19, "bgr": 107.72, "bp": 71.35}}
+const metricNames={sc:'Creatinine',bu:'Blood Urea',hemo:'Haemoglobin',bgr:'Blood Glucose',bp:'Blood Pressure'}
+function renderCohort(){
+ $('cohortStats').innerHTML='<div class="tableScroll"><table><thead><tr><th>Measurement</th><th>CKD ('+cohortFacts.ckd.count+')</th><th>Non-CKD ('+cohortFacts.notckd.count+')</th><th>CKD / Non-CKD ratio</th></tr></thead><tbody>'+Object.keys(metricNames).map(k=>'<tr><td>'+metricNames[k]+'</td><td>'+cohortFacts.ckd[k]+'</td><td>'+cohortFacts.notckd[k]+'</td><td><b>'+(cohortFacts.ckd[k]/cohortFacts.notckd[k]).toFixed(2)+'×</b></td></tr>').join('')+'</tbody></table></div><p class="hint">Observed group averages in the original dataset; ratio is not a disease cause, feature importance or medical reference range.</p>'
+}
+function questionTopics(q){
+ q=q.toLowerCase()
+ const rules={sc:/creatinin|creatin|\bsc\b/,bu:/urea|\bbu\b/,hemo:/ha?emoglob|hemoglobin|\bhb\b|hemo/,bgr:/glucose|sugar|bgr/,bp:/blood pressure|hypertension|\bbp\b/}
+ return Object.keys(rules).filter(k=>rules[k].test(q))
+}
+function datasetAnswer(q){
+ let keys=questionTopics(q)
+ if(!keys.length&&!/ratio|compare|comparison|difference|average|mean|record|count|kitne|kitna|jyada|zyada|kam|total|dataset|data|summary|insight/i.test(q))
+ return 'Dataset ke baare mein creatinine, urea, haemoglobin, blood glucose, blood pressure, group count ya ratio pucho. Available statistics se hi answer diya ja sakta hai.'
+ if(!keys.length&&/record|count|kitne|total/i.test(q))return 'Dataset mein total 400 records hain: CKD 250 aur Non-CKD 150.'
+ if(!keys.length)keys=Object.keys(metricNames)
+ return keys.map(k=>{let a=cohortFacts.ckd[k],b=cohortFacts.notckd[k],r=a/b,change=Math.abs((r-1)*100).toFixed(0);return metricNames[k]+': CKD average '+a+', Non-CKD average '+b+'. Ratio '+r.toFixed(2)+'×; CKD group mein '+change+'% '+(r>=1?'zyada':'kam')+'.'}).join('\n')+'\nYeh dataset comparison hai. Individual prediction ka reason feature contributions se pata chalta hai.'
+}
+function simpleExplanation(r){
+ let a=r.explanation, rows=readingRows(r)
+ let text='Model ne '+r.labels[r.c]+' predict kiya.'
+ if(r.p!==null)text+=' CKD model score '+pct(r.p)+'.'
+ let factors=(a?.factors||[]).filter(f=>!f.imputed && Math.abs(f.delta)>1e-10).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3)
+ if(factors.length)text+='\nMain factors: '+factors.map(f=>f.name+' ('+visible(f.value,f.index,r)+') ne CKD score '+Math.abs(f.delta*100).toFixed(2)+' percentage points '+(f.delta>0?'badhaya':'ghataya')).join('; ')+'.'
+ let high=rows.filter(t=>t.status==='Zyada'),low=rows.filter(t=>t.status==='Kam')
+ if(high.length)text+='\nDataset comparison se zyada: '+high.map(t=>t.name+' '+t.v).join(', ')+'.'
+ if(low.length)text+='\nDataset comparison se kam: '+low.map(t=>t.name+' '+t.v).join(', ')+'.'
+ return text+'\nYeh ML research result hai; medical diagnosis nahi.'
+}
+function simpleAnswerCard(r){
+ return '<article class="detailCard"><h3>Simple Explanation — prediction kyun aayi?</h3><div class="answerText">'+E(simpleExplanation(r))+'</div><small>Source: calculated model contributions and dataset comparisons.</small></article>'
+}
+function runIntegratedAnalysis(){
+ let q=$('analysisQuestion').value.trim(),out=$('analysisAnswer')
+ if(!q){out.textContent='Please enter a dataset question.';return}
+ out.innerHTML='<div class="answerText">'+E(datasetAnswer(q))+'</div><small>Source: local dataset calculations.</small>'
+}
+function matches(r){return [r.alias,r.id,r.winner,r.date,r.labels[r.c],r.version].join(' ').toLowerCase().includes($('finder').value.trim().toLowerCase())}
+
+$('nav').innerHTML=[0,1,2,3,4,6].map(i=>'<button onclick="go('+i+')">'+icon(i)+pages[i]+'</button>').join('')
+$('mode').textContent=server?'Python + SQLite':'Research dashboard'
+$('trainNote').textContent=server?'Training runs locally. Replacing the active model lasts until you restart the app.':'Offline mode compares 10 randomized tree configurations on your device. Refresh to restore the original model. For the 10 different scikit-learn classifiers, run python3 app.py after installing the optional requirements.'
+if(!server){$('fit').textContent='Train 10 tree configurations →'}
+async function start(){
+ if(server){init(await api('meta'));records=await api('history')}
+ else{init(base);try{records=JSON.parse(localStorage.getItem('KidneyScope_v1')||'[]')}catch{}}
+ go(0)
+}
+start().catch(e=>$('notice').textContent=e.message)
+</script></html>

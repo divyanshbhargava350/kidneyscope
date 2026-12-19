@@ -1,0 +1,11 @@
+Model,CV F1 %,CV recall %,CV accuracy %,Test accuracy %,Test precision %,Test recall %,Test F1 %
+Extra trees,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+Logistic regression,99.49,99.0,99.38,98.75,100.0,98.0,98.99
+Support vector machine,99.49,99.0,99.38,98.75,100.0,98.0,98.99
+Random forest,99.27,100.0,99.06,100.0,100.0,100.0,100.0
+AdaBoost,99.25,99.0,99.06,98.75,100.0,98.0,98.99
+Gradient boosting,98.78,99.5,98.44,100.0,100.0,100.0,100.0
+Decision tree,97.52,98.0,96.88,96.25,97.96,96.0,96.97
+Linear discriminant analysis,97.43,95.0,96.88,93.75,100.0,90.0,94.74
+K-nearest neighbors,97.42,95.0,96.88,97.5,100.0,96.0,97.96
+Gaussian naive Bayes,96.88,94.0,96.25,97.5,100.0,96.0,97.96

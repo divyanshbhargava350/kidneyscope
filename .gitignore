@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.sqlite
+*.sqlite-journal
+*.pyc
+.DS_Store
+
+demo_sync.sqlite
